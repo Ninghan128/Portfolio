@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ning-han Tsai (蔡甯涵) | Elektrotechnik & Industrial Design</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;600;700&display=swap');
+    body { font-family: 'Inter', 'Noto Sans TC', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .blueprint {
+      background-size: 18px 18px;
+      background-image: linear-gradient(to right, rgba(148,163,184,0.12) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148,163,184,0.12) 1px, transparent 1px);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      .tl-body { display: block !important; }
+      body { background: #fff !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 blueprint transition-colors duration-200">
+
+  <!-- Top Bar -->
+  <header class="no-print sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 py-2.5">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="mono text-xs font-bold text-blue-700 dark:text-sky-400 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-teal-500"></span> NING-HAN TSAI | PORTFOLIO
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="inline-flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700">
+          <button onclick="setLang('de')" data-lang="de" class="lbtn mono text-xs font-bold px-2.5 py-1 rounded-md bg-blue-700 text-white">DE</button>
+          <button onclick="setLang('en')" data-lang="en" class="lbtn mono text-xs font-bold px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300">EN</button>
+          <button onclick="setLang('zh')" data-lang="zh" class="lbtn mono text-xs font-bold px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300">繁中</button>
+        </div>
+        <button onclick="document.documentElement.classList.toggle('dark')" class="text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">◐</button>
+        <button onclick="window.print()" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">⎙ PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-7 space-y-8">
+
+    <!-- Hero Section -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-700 to-teal-500"></div>
+      <div class="grid md:grid-cols-3 gap-6 items-start">
+        <div class="md:col-span-2 space-y-3">
+          <div class="mono text-xs font-bold tracking-wider text-teal-600 dark:text-teal-400">ELEKTROTECHNIK × INDUSTRIAL DESIGN</div>
+          <h1 class="text-2xl sm:text-3xl font-bold">Ning-han Tsai <span class="font-normal text-slate-400">蔡甯涵</span></h1>
+          <p id="h-sub" class="text-sm sm:text-base font-semibold text-blue-700 dark:text-sky-400"></p>
+          <p id="h-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+          <div class="flex flex-wrap gap-3 text-xs mono text-slate-500 dark:text-slate-400 pt-1">
+            <span>✉ ninghantsai@gmail.com</span>
+            <span>✆ +49 172 2918604</span>
+            <span>⌖ Darmstadt, DE</span>
+          </div>
+          <div class="no-print flex flex-wrap gap-2.5 pt-2">
+            <a href="assets/Lebenslauf_Ninghan_Tsai.pdf" download id="btn-cv" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold">⬇ Lebenslauf (PDF)</a>
+            <a href="#portfolio" id="btn-port" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold">↓ Portfolio</a>
+          </div>
+        </div>
+        <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl border border-slate-200 dark:border-slate-700 p-4 text-xs space-y-2.5">
+          <div class="flex justify-between"><span class="mono text-slate-400">FOKUS</span><span class="font-semibold text-right">Sensorik, Aktorik & Elektronik</span></div>
+          <div class="flex justify-between border-t border-slate-200 dark:border-slate-700 pt-2"><span class="mono text-slate-400">STATUS</span><span class="font-semibold text-right">5. Sem + Werkstudentin (20h)</span></div>
+          <div class="flex justify-between border-t border-slate-200 dark:border-slate-700 pt-2"><span class="mono text-slate-400">SPRACHEN</span><span class="font-semibold text-right">DE (DSH-2), EN, ZH (Native)</span></div>
+          <div class="flex justify-between border-t border-slate-200 dark:border-slate-700 pt-2"><span class="mono text-slate-400">ERFAHRUNG</span><span class="font-semibold text-right">8 Jahre Serienentwicklung</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 // Skills Matrix -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="mono text-sm font-bold"><span class="text-blue-700 dark:text-sky-400">01 //</span> <span id="t-skills">KOMPETENZEN</span></h2>
+        <div class="no-print flex flex-wrap gap-1.5" id="skill-filters"></div>
+      </div>
+      <div id="skills-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- 02 // Dual-Track Storyline Timeline -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="mono text-sm font-bold"><span class="text-blue-700 dark:text-sky-400">02 //</span> <span id="t-timeline">WERDEGANG (2011–2026)</span></h2>
+        <div class="no-print flex flex-wrap gap-1.5" id="tl-filters"></div>
+      </div>
+      <div id="tl-list" class="relative pl-6 border-l-2 border-blue-600/40 dark:border-sky-400/40 space-y-3"></div>
+    </section>
+
+    <!-- 03 // Portfolio Showcase -->
+    <section id="portfolio" class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="mono text-sm font-bold"><span class="text-blue-700 dark:text-sky-400">03 //</span> <span id="t-portfolio">PORTFOLIO & PROJEKTE</span></h2>
+        <div class="no-print flex flex-wrap gap-1.5" id="proj-filters"></div>
+      </div>
+      <div id="proj-grid" class="grid sm:grid-cols-2 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- Project Case Study Modal -->
+  <div id="modal" onclick="if(event.target===this)closeModal()" class="no-print fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 space-y-4 shadow-xl">
+      <div class="flex justify-between items-start gap-3">
+        <div>
+          <div id="md-cat" class="mono text-xs font-bold text-teal-600 dark:text-teal-400"></div>
+          <h3 id="md-title" class="text-xl font-bold mt-0.5"></h3>
+        </div>
+        <button onclick="closeModal()" class="mono text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">✕</button>
+      </div>
+      <div id="md-banner" class="h-32 rounded-xl border border-slate-200 dark:border-slate-700 flex items-end p-4 mono text-xs text-white"></div>
+      <div id="md-tags" class="flex flex-wrap gap-1.5"></div>
+      <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+        <div><h4 id="lbl-prob" class="mono text-xs font-bold text-blue-700 dark:text-sky-400 mb-1"></h4><p id="md-prob"></p></div>
+        <div><h4 id="lbl-appr" class="mono text-xs font-bold text-blue-700 dark:text-sky-400 mb-1"></h4><p id="md-appr"></p></div>
+        <div><h4 id="lbl-outc" class="mono text-xs font-bold text-teal-600 dark:text-teal-400 mb-1"></h4><p id="md-outc"></p></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let lang = 'de', skillCat = 'all', tlCat = 'all', projCat = 'all';
+
+    const UI = {
+      de: {
+        sub: "B.Sc. Elektrotechnik & Informationstechnik (TU Darmstadt) | 8 Jahre Industrial Design & Engineering",
+        desc: "Brückenbauerin zwischen Serien-Produktentwicklung, 3D-Visualisierung und eingebetteter Elektronik. Nach acht Jahren Hardware- und Produktentwicklung (u. a. bei K.H.S. Musical Instrument & GALASTAR) vertiefe ich aktuell Sensorik, Aktorik und Elektronik an der TU Darmstadt.",
+        cv: "⬇ Lebenslauf (PDF)", port: "↓ Projekte ansehen",
+        sTitle: "INTERDISZIPLINÄRE KOMPETENZEN", tTitle: "WERDEGANG & STORYLINE (2011–2026)", pTitle: "PORTFOLIO & PROJEKTE",
+        sCats: { all: "Alle", ee: "EE & Embedded", id: "CAD & 3D-Viz", sw: "Software & PLM" },
+        tCats: { all: "Alle", work: "Praxis", edu: "Studium" },
+        pCats: { all: "Alle", robotics: "Aktorik", viz: "3D-Viz", embedded: "Embedded", product: "Serienentwicklung" },
+        pivotTitle: "CAREER PIVOT MILESTONE // 2023",
+        pivotDesc: "Vom äußeren Produktgehäuse zum inneren Funktionskern: Umzug nach Deutschland, DSH-2-Abschluss & Start des Elektrotechnik-Studiums an der TU Darmstadt.",
+        storyLbl: "STORY-HIGHLIGHT:", caseBtn: "Details →",
+        prob: "AUSGANGSLAGE", appr: "ENGINEERING & DESIGN-ANSATZ", outc: "ERGEBNIS & IMPACT"
+      },
+      en: {
+        sub: "B.Sc. Electrical Engineering & IT (TU Darmstadt) | 8 Years Industrial Design & Engineering",
+        desc: "Bridging mass-production hardware engineering, 3D visualization, and embedded electronics. Following 8 years of product design & engineering (including K.H.S. Musical Instrument & GALASTAR), I am specializing in Sensors, Actuators & Electronics at TU Darmstadt.",
+        cv: "⬇ Download CV (PDF)", port: "↓ View Projects",
+        sTitle: "INTERDISCIPLINARY SKILLS", tTitle: "CAREER & EDUCATION TIMELINE (2011–2026)", pTitle: "PORTFOLIO SHOWCASE",
+        sCats: { all: "All", ee: "EE & Embedded", id: "CAD & 3D Viz", sw: "Software & PLM" },
+        tCats: { all: "All", work: "Work", edu: "Education" },
+        pCats: { all: "All", robotics: "Actuators", viz: "3D Viz", embedded: "Embedded", product: "Mass Production" },
+        pivotTitle: "CAREER PIVOT MILESTONE // 2023",
+        pivotDesc: "Transitioning from external mechanical enclosures to internal electronic cores: relocated to Germany, passed DSH-2, and enrolled in Electrical Engineering at TU Darmstadt.",
+        storyLbl: "STORY HIGHLIGHT:", caseBtn: "Case Study →",
+        prob: "PROBLEM & CONTEXT", appr: "ENGINEERING & DESIGN APPROACH", outc: "OUTCOME & IMPACT"
+      },
+      zh: {
+        sub: "德國達姆施塔特工業大學 (TU Darmstadt) 電機與資訊工程學士班 | 8 年工業設計與量產工程資歷",
+        desc: "結合實體產品量產、高擬真 3D 視覺化與嵌入式電子的跨界工程設計人才。擁有 8 年完整開發資歷（曾任職功學社 K.H.S. 樂器工業設計工程師與 GALASTAR 資深設計師），現於德國 TU Darmstadt 主修感測器、致動器與電子學（SAE）。",
+        cv: "⬇ 下載正式履歷 (PDF)", port: "↓ 瀏覽作品集",
+        sTitle: "跨領域技術矩陣", tTitle: "學經歷雙軌故事時間軸 (2011–2026)", pTitle: "精選工程與設計作品集",
+        sCats: { all: "全部", ee: "電機與嵌入式", id: "CAD 與 3D 渲染", sw: "程式與 PLM" },
+        tCats: { all: "全部", work: "工作實務", edu: "學業進修" },
+        pCats: { all: "全部", robotics: "致動機構", viz: "3D 渲染", embedded: "嵌入式", product: "量產工程" },
+        pivotTitle: "職涯跨界轉折里程碑 // 2023",
+        pivotDesc: "從「產品外殼結構量產」走向「內部感測與電路核心」：移居德國、通過 DSH-2 德語檢定，正式進入 TU Darmstadt 攻讀電機工程。",
+        storyLbl: "面試核心亮點：", caseBtn: "檢視詳情 →",
+        prob: "專案背景與挑戰", appr: "工程與設計解法", outc: "量化成果與價值"
+      }
+    };
+
+    const SKILLS = [
+      { cat: "ee", title: { de: "Elektrotechnik & Sensorik", en: "Circuits & Sensors", zh: "電路分析與感測光學" }, tags: ["LTspice", "Photometrie", "IR-Sensorik", "Oszilloskop & Löten"] },
+      { cat: "ee", title: { de: "Embedded & Aktorik", en: "Embedded & Actuators", zh: "嵌入式與機電致動" }, tags: ["Arduino / ESP32", "RPi Pico", "Stepper-Motoren", "Verilog / Vivado"] },
+      { cat: "id", title: { de: "CAD & 3D-Visualisierung", en: "CAD & 3D Visualization", zh: "曲面建模與高擬真渲染" }, tags: ["SolidWorks", "Pro/ENGINEER", "Autodesk VRED 2027", "Blender / KeyShot", "Cinema 4D", "Gaussian Splatting"] },
+      { cat: "sw", title: { de: "Software, PLM & Grafik", en: "Software, PLM & Graphics", zh: "程式計算、PLM 與平面" }, tags: ["Python / MATLAB", "Java / LaTeX", "SAP & QAD", "Illustrator / InDesign"] }
+    ];
+
+    const TIMELINE = [
+      {
+        type: "work", date: "2024 – Heute",
+        role: { de: "Werkstudentin 3D-Visualisierung & CAD (20h/Woche)", en: "Working Student — 3D Visualization & CAD (20h/wk)", zh: "3D 視覺化與空間建模實習生 (20h/週)" },
+        org: { de: "Lack- und Beschichtungsunternehmen, Deutschland", en: "Coatings & Paint Manufacturer, Germany", zh: "德國工業塗料企業（遠端與辦公室混合）" },
+        bullets: {
+          de: ["Fotorealistische 3D-Umgebungen & Material-Renderings in Autodesk VRED und Blender.", "Aufbau modularer 3D-Assets und Evaluierung von 3D Gaussian Splatting Workflows."],
+          en: ["Photorealistic 3D environments and material renderings in Autodesk VRED and Blender.", "Modular 3D asset pipelines and 3D Gaussian Splatting scene capture evaluation."],
+          zh: ["使用 Autodesk VRED 與 Blender 製作高擬真建築與塗料材質渲染。", "建立模組化 3D 場景資產並導入 3D Gaussian Splatting 實景重建流程。"]
+        },
+        story: { de: "Verbindet ästhetische Materialkompetenz mit verlässlicher Projektarbeit im deutschen Team.", en: "Combines material intuition with structured digital asset delivery in Germany.", zh: "將設計美學與材質敏銳度轉化為德國企業標準化數位資產。" }
+      },
+      {
+        type: "edu", date: "2023 – Heute (5. Sem, 94 CP)",
+        role: { de: "B.Sc. Elektrotechnik & Informationstechnik (Vertiefung SAE)", en: "B.Sc. Electrical Engineering & IT (SAE Track)", zh: "電機與資訊工程學士（主修：感測器、致動器與電子學）" },
+        org: { de: "Technische Universität Darmstadt (Zulassung via DSH-2)", en: "Technical University of Darmstadt (DSH-2 certified)", zh: "德國達姆施塔特工業大學 TU Darmstadt（通過 DSH-2）" },
+        bullets: {
+          de: ["Bestandene Kernmodule: ET II, Mathematik III, Wissenschaftliches Rechnen, Informatik I.", "Laborprojekte: PEM I Ball-Tracking-Roboter (Aktorik) & Flimmerphotometrie."],
+          en: ["Passed core exams: EE II, Math III, Scientific Computing, Computer Science I.", "Lab projects: PEM I ball-tracking robot actuator & flicker photometry."],
+          zh: ["通過電機學 II、高數 III、科學計算與資工概論 I。", "完成 PEM I 追球機器人致動子系統與閃爍光度學實驗。"]
+        },
+        story: { de: "First-Principles-Verständnis von Schaltungen, Signalen und Mechatronik.", en: "First-principles mastery of circuits, signals, and mechatronics.", zh: "從第一性原理掌握電路、訊號與機電整合系統。" },
+        pivot: true
+      },
+      {
+        type: "work", date: "Oct. 2021 – July 2023",
+        role: { de: "Industrial Designerin (Senior / Projektsteuerung)", en: "Industrial Designer (Senior / Project Control)", zh: "資深工業設計師（專案排程與電子零組件開發）" },
+        org: { de: "GALASTAR Limited — Taipei, Taiwan", en: "GALASTAR Limited — Taipei, Taiwan", zh: "GALASTAR Limited — 台灣台北" },
+        bullets: {
+          de: ["Gestaltung von Zubehör und elektronischen Komponenten mit Fokus auf beschleunigte Serienreife.", "Termin- und Projektsteuerung entlang des gesamten Entwicklungsplans sowie jährliche Farbtrend-Analysen."],
+          en: ["Designed accessories and electrical components with a focus on accelerating mass production.", "Controlled project milestones against development schedules and conducted annual color trend analyses."],
+          zh: ["設計電子配件與部分電子零組件，專注於縮短產品導入量產的時程。", "依據開發進度表控管專案節點，並執行年度色彩趨勢分析。"]
+        },
+        story: { de: "Erste direkte Schnittstelle zu elektronischen Baugruppen — ein wichtiger Impuls für das spätere ET-Studium.", en: "Direct hands-on work with electrical components that sparked the move into electrical engineering.", zh: "在專案中直接接觸電子零組件設計，成為後續赴德攻讀電機的重要契機。" }
+      },
+      {
+        type: "work", date: "Apr. 2019 – Sep. 2021",
+        role: { de: "Industrial Design Engineer (ID Engineer)", en: "Industrial Design Engineer (ID Engineer)", zh: "工業設計工程師（ID Engineer）" },
+        org: { de: "K.H.S. Musical Instrument Co., Ltd. — New Taipei City, Taiwan", en: "K.H.S. Musical Instrument Co., Ltd. — New Taipei City, Taiwan", zh: "功學社樂器股份有限公司 (K.H.S.) — 台灣新北" },
+        bullets: {
+          de: ["Neukonstruktion von Blasinstrumentenkoffern: 32 % Gewichtsreduktion bei gleichzeitig höheren bestandenen Falltests.", "Pflege technischer Produktstammdaten in SAP und QAD sowie Einarbeitung neuer Teammitglieder."],
+          en: ["Redesigned wind instrument cases: achieved 32% weight reduction while passing stricter drop tests.", "Maintained product master data in SAP & QAD systems and authored onboarding training materials."],
+          zh: ["重新設計管樂器硬殼箱：在通過更嚴苛落下測試的同時，成功減輕 32% 重量並現代化外觀。", "維護 SAP 與 QAD 系統產品基本資料，並建立新人培訓教材。"]
+        },
+        story: { de: "Messbarer Engineering-Impact (-32 % Gewicht + Falltest) gepaart mit strukturiertem PLM/ERP-Wissen.", en: "Quantified structural engineering impact (-32% weight + drop-test compliance) plus SAP/QAD discipline.", zh: "兼具量化結構工程成果（減重 32% 並通過高標準耐摔測試）與 SAP/QAD 系統管理經驗。" }
+      },
+      {
+        type: "work", date: "Aug. 2017 – Nov. 2018",
+        role: { de: "Industrial Designerin (Haushaltsgeräte)", en: "Industrial Designer (Household Appliances)", zh: "工業設計師（家電產品造型與機構協作）" },
+        org: { de: "MITO Design Studio — Guangdong, China", en: "MITO Design Studio — Guangdong, China", zh: "MITO Design Studio — 廣東" },
+        bullets: {
+          de: ["Formgestaltung von Haushaltsgeräten und enge Abstimmung mit Maschinenbauingenieuren für die Serienfertigung."],
+          en: ["Form design of household appliances and close collaboration with mechanical engineers for production realization."],
+          zh: ["負責家用電器外觀造型設計，並與機構工程師密切協作以確保量產可行性。"]
+        },
+        story: { de: "Direkte Fertigungsnähe im Produktionscluster Südchinas.", en: "Hands-on manufacturing alignment within Southern China's appliance production hub.", zh: "深入製造現場與機構團隊協作，累積紮實的家電模具與量產實務。" }
+      },
+      {
+        type: "work", date: "July 2015 – July 2017",
+        role: { de: "Industrial Designerin (Konsumgüter & Multifunktionsprodukte)", en: "Industrial Designer (Consumer & Multifunction Products)", zh: "工業設計師（壓克力餐具與多功能產品提案）" },
+        org: { de: "Huey Erl Chyang Enterprise Limited — Taipei, Taiwan", en: "Huey Erl Chyang Enterprise Limited — Taipei, Taiwan", zh: "惠而強企業有限公司 — 台灣台北" },
+        bullets: {
+          de: ["Entwurf von Acryl-Tafelgeschirr sowie Konzeption neuer Funktionen und multifunktionaler Produktlinien."],
+          en: ["Designed acrylic dinnerware and proposed new functional and multifunctional product concepts."],
+          zh: ["設計壓克力餐具系列，並主導新功能與多功能複合式產品概念提案。"]
+        },
+        story: { de: "Starker Fokus auf Materialeigenschaften (Kunststoff/Acryl) und Nutzerfunktionalität.", en: "Strong grounding in polymer/acrylic material behavior and user-centered utility.", zh: "掌握塑膠射出材料特性與使用者功能創新思維。" }
+      },
+      {
+        type: "edu", date: "Aug. 2011 – June 2015",
+        role: { de: "Bachelor of Industrial Design (inkl. Praktikum Motor Design Group, 2014)", en: "Bachelor of Industrial Design (incl. Motor Design Group Internship, 2014)", zh: "工業設計系 學士學位（含 2014 年 Motor Design Group 暑期實習）" },
+        org: { de: "National Yunlin University of Science and Technology (YunTech), Taiwan", en: "National Yunlin University of Science and Technology (YunTech), Taiwan", zh: "國立雲林科技大學（YunTech）— 台灣雲林" },
+        bullets: {
+          de: ["Studium in Produktgestaltung, Ergonomie, CAD-Modellierung und Prototypenbau sowie Praktikum in Changhua."],
+          en: ["Degree in product design, ergonomics, CAD modeling, and prototyping, plus summer internship in Changhua."],
+          zh: ["完成工業設計專業訓練，並於 2014 年夏季至彰化 Motor Design Group 擔任設計實習生。"]
+        },
+        story: { de: "Akademisches Fundament für dreidimensionales Denken und funktionale Formgebung.", en: "Academic foundation in 3D spatial thinking and functional form architecture.", zh: "奠定三維空間直覺與功能導向設計的專業基礎。" }
+      }
+    ];
+
+    const PROJECTS = [
+      {
+        id: "khs", cat: "product", grad: "from-slate-800 to-blue-900", code: "CASE 01 // K.H.S. MUSICAL INSTRUMENT",
+        title: { de: "Leichtbau-Blasinstrumentenkoffer (−32 % Gewicht)", en: "Lightweight Wind Instrument Case (−32% Weight)", zh: "管樂器硬殼箱結構減重與耐摔優化（減重 32%）" },
+        excerpt: { de: "Struktur- und Material-Redesign bei K.H.S.: 32 % Gewichtsersparnis, höhere Falltest-Sicherheit und SAP/QAD-Integration.", en: "Structural & material redesign at K.H.S.: 32% weight reduction, stricter drop-test compliance & SAP/QAD integration.", zh: "於功學社主導樂器箱結構與材料革新，成功減重 32%、通過更嚴苛落下測試並導入現代化外觀。" },
+        tags: ["SolidWorks", "Strukturleichtbau", "Falltest-Validierung", "SAP & QAD"],
+        prob: { de: "Bestehende Instrumentenkoffer waren schwer und optisch veraltet, mussten jedoch gleichzeitig strengere Falltests zum Schutz empfindlicher Blasinstrumente bestehen.", en: "Existing instrument cases were heavy and dated, yet needed to pass higher drop-test thresholds to protect delicate wind instruments.", zh: "原有管樂器箱重量偏高且造型傳統，但同時必須通過更高高度的落下測試以保護精密樂器本體。" },
+        appr: { de: "Überarbeitung der Schalengeometrie, Wandstärken- und Rippenoptimierung im CAD sowie systematische Materialauswahl und Prototypen-Falltests.", en: "Re-engineered shell geometry, wall-thickness ribbing in CAD, and material selection paired with iterative physical drop testing.", zh: "透過 CAD 重新規劃外殼曲面與加強肋結構、優化材料配置，並進行多輪實體落下測試驗證。" },
+        outc: { de: "32 % Gewichtsreduktion bei übertroffenen Falltest-Anforderungen und vollständiger Stammdatenpflege in SAP/QAD.", en: "Achieved 32% weight reduction while passing higher drop tests, fully documented in SAP and QAD.", zh: "達成減重 32% 的量化突破，通過更高標準耐摔測試並完成 SAP/QAD 產品資料庫建置。" }
+      },
+      {
+        id: "pem", cat: "robotics", grad: "from-blue-800 to-cyan-700", code: "CASE 02 // TU DARMSTADT PEM I",
+        title: { de: "Ball-Tracking & Hitting Robot (Aktorik-Teilsystem)", en: "Ball-Tracking & Hitting Robot (Actuator Subsystem)", zh: "球體追蹤與自動擊球機器人（致動機構子系統）" },
+        excerpt: { de: "3D-gedruckte Linearachse mit Schrittmotor-Schlagmechanik & IR-Lichtschranken-Simulation.", en: "3D-printed linear-rail stepper actuator & IR sensor array circuit simulation.", zh: "3D 列印線性滑軌步進馬達擊球機構與紅外線感測陣列模擬。" },
+        tags: ["Stepper Motor", "3D-Druck CAD", "IR-Sensorik", "LTspice"],
+        prob: { de: "Entwicklung eines schnellen Aktorik-Teilsystems zur Erkennung und Ablenkung rollender Bälle.", en: "Build a fast actuator subsystem capable of detecting and deflecting rolling balls.", zh: "需設計一套反應迅速且定位精準的致動子系統，以偵測滾動球體並完成擊球。" },
+        appr: { de: "Leichtbau-Linearführung für den 3D-Druck ausgelegt auf geringes Trägheitsmoment sowie LTspice-Simulation der IR-Emitter/Fototransistor-Schaltung.", en: "Lightweight 3D-printed linear rail optimized for low inertia paired with LTspice simulation of the IR emitter/phototransistor circuit.", zh: "設計輕量化 3D 列印線性滑軌以降低轉動慣量，並以 LTspice 模擬紅外線感測陣列。" },
+        outc: { de: "Kompakte, reproduzierbare mechatronische Baugruppe für den Systemprüfstand.", en: "Compact, repeatable mechatronic assembly seamlessly integrated into the testbed.", zh: "成功整合機構與感測電路，打造結構緊湊且易於調校的測試模組。" }
+      },
+      {
+        id: "vred", cat: "viz", grad: "from-indigo-800 to-teal-700", code: "CASE 03 // VRED 2027 + GAUSSIAN SPLATTING",
+        title: { de: "Photorealistische Räume & 3D Gaussian Splatting", en: "Photorealistic Environments & 3D Gaussian Splatting", zh: "高擬真空間渲染與 3D Gaussian Splatting" },
+        excerpt: { de: "Verbindung von Autodesk VRED 2027 Material-Setups mit realen 3D-Umgebungsscans.", en: "Combining Autodesk VRED 2027 PBR shaders with real-world 3D environment scans.", zh: "在 Autodesk VRED 2027 中整合物理材質與實景 3D 掃描空間。" },
+        tags: ["Autodesk VRED 2027", "Blender", "Gaussian Splatting", "PBR"],
+        prob: { de: "Reale Fotoaufnahmen lassen kaum flexible Farbvarianten zu, während rein modellierte Szenen oft steril wirken.", en: "Static photography lacks finish flexibility, while purely modeled interiors can feel sterile.", zh: "實景攝影難以快速替換塗料色號與質感，而純建模空間容易顯得生硬。" },
+        appr: { de: "Modulare Beleuchtungs- und Lack-Shader in VRED 2027 kombiniert mit 3D Gaussian Splatting (Scaniverse / SuperSplat).", en: "Modular lighting and coating shaders in VRED 2027 fused with 3D Gaussian Splatting captures.", zh: "在 VRED 2027 建立標準化物理材質與燈光，結合 3D Gaussian Splatting 融入真實光影。" },
+        outc: { de: "Deutlich verkürzte Produktionszeit für realistische Oberflächen- und Architekturpräsentationen.", en: "Significantly faster turnaround for lifelike architectural and coating visualizations.", zh: "大幅縮短高擬真材質與空間視覺的製作週期。" }
+      },
+      {
+        id: "photo", cat: "embedded", grad: "from-teal-800 to-emerald-700", code: "CASE 04 // V(λ) PHOTOMETRY & MCU",
+        title: { de: "Spektrale Hellempfindlichkeit V(λ) & Embedded-Prototypen", en: "Spectral Luminous Efficiency V(λ) & Embedded Prototypes", zh: "光譜視見函數 V(λ) 量測與嵌入式原型" },
+        excerpt: { de: "Flimmerphotometrie-Auswertung (Python/LaTeX) sowie Arduino/ESP32-Sensorik-Aufbauten.", en: "Flicker photometry analysis (Python/LaTeX) alongside Arduino/ESP32 sensor circuits.", zh: "閃爍光度計數據分析（Python/LaTeX）與微控制器光感測原型。" },
+        tags: ["Photometrie", "Python / LaTeX", "Arduino / ESP32", "WS2812B"],
+        prob: { de: "Präzise Erfassung optischer Strahlungsgrößen und Abgleich mit der internationalen CIE-Normkurve.", en: "Accurate optical radiant measurement benchmarked against the CIE standard observer curve.", zh: "精準量測不同波長光輻射並與國際 CIE 標準視見曲線進行定量比對。" },
+        appr: { de: "Abgleichmessungen im Labor, Fehleranalyse via Python/PGFPlots sowie Aufbau eigener Fotowiderstand- und LED-Steuerungen.", en: "Lab flicker balance measurements, Python/PGFPlots error analysis, and custom LDR-triggered LED circuits.", zh: "完成實驗室最小閃爍平衡量測與誤差曲線繪製，並實作光敏電阻與可定址 LED 電路。" },
+        outc: { de: "Fundierte Praxis in Optoelektronik, Kalibrierung und wissenschaftlicher Messtechnik.", en: "Solid hands-on command of optoelectronics, calibration, and scientific instrumentation.", zh: "建立紮實的光電感測、校準與科學數據視覺化能力。" }
+      }
+    ];
+
+    function setLang(l) {
+      lang = l;
+      document.documentElement.lang = l;
+      document.querySelectorAll('.lbtn').forEach(b => {
+        const active = b.dataset.lang === l;
+        b.className = `lbtn mono text-xs font-bold px-2.5 py-1 rounded-md ${active ? 'bg-blue-700 text-white' : 'text-slate-600 dark:text-slate-300'}`;
+      });
+      const u = UI[l];
+      document.getElementById('h-sub').textContent = u.sub;
+      document.getElementById('h-desc').textContent = u.desc;
+      document.getElementById('btn-cv').textContent = u.cv;
+      document.getElementById('btn-port').textContent = u.port;
+      document.getElementById('t-skills').textContent = u.sTitle;
+      document.getElementById('t-timeline').textContent = u.tTitle;
+      document.getElementById('t-portfolio').textContent = u.pTitle;
+      document.getElementById('lbl-prob').textContent = u.prob;
+      document.getElementById('lbl-appr').textContent = u.appr;
+      document.getElementById('lbl-outc').textContent = u.outc;
+      renderFilters(); renderSkills(); renderTimeline(); renderProjects();
+    }
+
+    function pillHtml(cats, current, fn) {
+      return Object.entries(cats).map(([k, v]) =>
+        `<button onclick="${fn}('${k}')" class="text-xs font-semibold px-3 py-1 rounded-full border transition-colors ${current === k ? 'bg-blue-700 text-white border-blue-700' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">${v}</button>`
+      ).join('');
+    }
+
+    function renderFilters() {
+      const u = UI[lang];
+      document.getElementById('skill-filters').innerHTML = pillHtml(u.sCats, skillCat, 'setSkillCat');
+      document.getElementById('tl-filters').innerHTML = pillHtml(u.tCats, tlCat, 'setTlCat');
+      document.getElementById('proj-filters').innerHTML = pillHtml(u.pCats, projCat, 'setProjCat');
+    }
+
+    function setSkillCat(c) { skillCat = c; renderFilters(); renderSkills(); }
+    function setTlCat(c) { tlCat = c; renderFilters(); renderTimeline(); }
+    function setProjCat(c) { projCat = c; renderFilters(); renderProjects(); }
+
+    function renderSkills() {
+      document.getElementById('skills-grid').innerHTML = SKILLS
+        .filter(s => skillCat === 'all' || s.cat === skillCat)
+        .map(s => `<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="font-bold text-sm mb-2.5">${s.title[lang]}</div>
+          <div class="flex flex-wrap gap-1.5">${s.tags.map(t => `<span class="mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">${t}</span>`).join('')}</div>
+        </div>`).join('');
+    }
+
+    function renderTimeline() {
+      const u = UI[lang];
+      document.getElementById('tl-list').innerHTML = TIMELINE
+        .filter(item => tlCat === 'all' || item.type === tlCat)
+        .map(item => {
+          const isWork = item.type === 'work';
+          const dot = isWork ? 'bg-blue-700 dark:bg-sky-400' : 'bg-white dark:bg-slate-900 border-2 border-teal-500';
+          const badge = isWork ? 'bg-blue-100 text-blue-800 dark:bg-sky-900/50 dark:text-sky-300' : 'bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300';
+          const pivotHtml = (item.pivot && tlCat === 'all') ? `
+            <div class="my-3 rounded-xl border-2 border-blue-700/70 dark:border-sky-400/70 bg-blue-50/70 dark:bg-sky-950/30 p-3.5">
+              <div class="mono text-xs font-bold text-blue-700 dark:text-sky-400">◆ ${u.pivotTitle}</div>
+              <p class="text-xs sm:text-sm mt-1">${u.pivotDesc}</p>
+            </div>` : '';
+          return `
+            <div onclick="this.querySelector('.tl-body').classList.toggle('hidden')" class="relative bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm cursor-pointer hover:border-blue-600">
+              <span class="absolute -left-[31px] top-5 w-3 h-3 rounded-full ${dot}"></span>
+              <div class="flex justify-between items-start gap-2">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded ${badge}">${item.type.toUpperCase()}</span>
+                    <span class="mono text-xs text-slate-400">${item.date}</span>
+                  </div>
+                  <div class="font-bold text-sm sm:text-base">${item.role[lang]}</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">${item.org[lang]}</div>
+                </div>
+                <span class="no-print mono text-xs text-blue-700 dark:text-sky-400 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">+ / −</span>
+              </div>
+              <div class="tl-body hidden mt-3 pt-3 border-t border-dashed border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-2">
+                <ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">${item.bullets[lang].map(b => `<li>${b}</li>`).join('')}</ul>
+                <div class="bg-slate-50 dark:bg-slate-800/80 border-l-2 border-teal-500 px-3 py-2 rounded-r text-xs">
+                  <span class="mono font-bold text-teal-600 dark:text-teal-400">${u.storyLbl}</span> ${item.story[lang]}
+                </div>
+              </div>
+            </div>${pivotHtml}`;
+        }).join('');
+    }
+
+    function renderProjects() {
+      const u = UI[lang];
+      document.getElementById('proj-grid').innerHTML = PROJECTS
+        .filter(p => projCat === 'all' || p.cat === projCat)
+        .map(p => `
+          <article onclick="openModal('${p.id}')" class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:border-blue-600 cursor-pointer flex flex-col justify-between">
+            <div>
+              <div class="h-28 bg-gradient-to-br ${p.grad} p-4 flex flex-col justify-between text-white">
+                <span class="mono text-[10px] bg-black/30 px-2 py-0.5 rounded self-start">${u.pCats[p.cat].toUpperCase()}</span>
+                <span class="mono text-xs opacity-90">${p.code}</span>
+              </div>
+              <div class="p-4 space-y-2">
+                <h3 class="font-bold text-base">${p.title[lang]}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${p.excerpt[lang]}</p>
+              </div>
+            </div>
+            <div class="px-4 pb-4 pt-2 border-t border-dashed border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1">${p.tags.slice(0, 3).map(t => `<span class="mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">${t}</span>`).join('')}</div>
+              <span class="mono text-xs font-bold text-blue-700 dark:text-sky-400 shrink-0">${u.caseBtn}</span>
+            </div>
+          </article>`).join('');
+    }
+
+    function openModal(id) {
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('md-cat').textContent = UI[lang].pCats[p.cat].toUpperCase();
+      document.getElementById('md-title').textContent = p.title[lang];
+      const banner = document.getElementById('md-banner');
+      banner.className = `h-32 rounded-xl bg-gradient-to-br ${p.grad} flex items-end p-4 mono text-xs text-white`;
+      banner.textContent = p.code;
+      document.getElementById('md-tags').innerHTML = p.tags.map(t => `<span class="mono text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">${t}</span>`).join('');
+      document.getElementById('md-prob').textContent = p.prob[lang];
+      document.getElementById('md-appr').textContent = p.appr[lang];
+      document.getElementById('md-outc').textContent = p.outc[lang];
+      const m = document.getElementById('modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeModal() {
+      const m = document.getElementById('modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    setLang('de');
+  </script>
+</body>
+</html>
